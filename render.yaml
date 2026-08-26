@@ -16,6 +16,5 @@ services:
     startCommand: "node server/relay.js"
     envVars:
       - key: PORT
-        sync: false
         value: "3000"
     healthCheckPath: /healthz
