@@ -1,0 +1,22 @@
+# Render Blueprint：一键部署「互传」中转服务器
+# 用法（任选其一）：
+#   1) 推到 GitHub 后，访问 https://render.com/deploy?repo=https://github.com/<你>/<仓库> 直接部署；
+#   2) 或在 Render 控制台 New Web Service → Connect 仓库 → 选本仓库，Render 自动读取此文件。
+# 部署完成后会得到固定公网地址（如 https://huchuan-xxxx.onrender.com），
+# 手机打开该地址即可互传，WebSocket 自动连接同域名，无需手动填写服务器。
+
+services:
+  - type: web
+    name: huchuan-relay
+    runtime: node
+    plan: free                 # 免费层；约 15 分钟无请求会休眠，下次唤醒约 30s（见下方说明）
+    region: singapore          # 离国内近；可改 oregon / frankfurt
+    branch: main
+    rootDir: .
+    buildCommand: "npm install --omit=dev"
+    startCommand: "node server/relay.js"
+    envVars:
+      - key: PORT
+        sync: false
+        value: "3000"
+    healthCheckPath: /healthz

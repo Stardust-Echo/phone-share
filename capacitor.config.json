@@ -1,0 +1,8 @@
+{
+  "appId": "com.qingchen.share",
+  "appName": "互传",
+  "webDir": "app",
+  "server": {
+    "androidScheme": "https"
+  }
+}

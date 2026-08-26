@@ -1,0 +1,17 @@
+{
+  "name": "phone-share",
+  "version": "1.0.0",
+  "private": true,
+  "description": "两台手机互传照片和消息：零依赖 Node 中转服务器 + Capacitor 打包的 Android App。",
+  "scripts": {
+    "start": "node server/relay.js",
+    "icons": "node server/make-icons.js"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0",
+    "cloudflared": "^0.7.3",
+    "heic2any": "^0.0.4"
+  }
+}
