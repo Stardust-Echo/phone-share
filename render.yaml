@@ -11,7 +11,6 @@ services:
     runtime: node
     plan: free                 # 免费层；约 15 分钟无请求会休眠，下次唤醒约 30s（见下方说明）
     region: singapore          # 离国内近；可改 oregon / frankfurt
-    branch: main
     rootDir: .
     buildCommand: "npm install --omit=dev"
     startCommand: "node server/relay.js"
